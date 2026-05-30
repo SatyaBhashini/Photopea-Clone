@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photopea Full Professional Clone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+/* ==================== UNIVERSAL INITIALIZATION RESET ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #111;
+    color: white;
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* ==================== MULTI-SECTION PREMIUM LANDING SYSTEM ==================== */
+#landingPage {
+    width: 100%;
+    background: linear-gradient(to right, #0b0013, #16001f, #0b0013);
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #14b8a6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #111;
+}
+
+.logo h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.nav-links button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-content {
+    text-align: center;
+    margin-top: 90px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-content h1 {
+    font-size: 85px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.hero-content h2 {
+    margin-top: 25px;
+    font-size: 30px;
+    font-weight: 400;
+    color: #dedede;
+}
+
+.hero-content p {
+    color: #aaa;
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.start-btn {
+    margin-top: 40px;
+    padding: 18px 40px;
+    border-radius: 50px;
+    border: 2px solid #2574ff;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(37, 116, 255, 0.2);
+}
+
+.start-btn:hover {
+    background: #2574ff;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(37, 116, 255, 0.55);
+}
+
+/* INTERACTIVE APPLICATION LAUNCH STATE HIGHLIGHT */
+.start-btn.active-launch {
+    background: #14b8a6 !important;
+    border-color: #14b8a6 !important;
+    color: #111 !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(20, 184, 166, 0.8) !important;
+}
+
+/* MARKETING INFO BLOCKS */
+.info-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 100px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.info-section img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.feature h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.feature p {
+    color: #aaa;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.phone-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 100px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.phone-section img {
+    width: 85%;
+    justify-self: center;
+}
+
+.phone-text {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.phone-text h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.phone-text p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 20px;
+}
+
+/* ==================== CORE WORKSPACE APPLICATION INTERFACE ==================== */
+.editor-page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: #2b2b2b;
+}
+
+/* APPLICATION COMPACT MENUBAR UPPER STRIP */
+.topbar {
+    height: 35px;
+    background: #444444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 14px;
+    position: relative;
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+}
+
+.menu-left, .menu-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-btn, .menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px 10px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.top-btn:hover, .menu-btn:hover {
+    background: #555;
+    color: #00bfff;
+}
+
+.account-btn {
+    background: #c40000;
+    border: none;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.account-btn:hover {
+    background: #e60000;
+}
+
+/* MAIN LAYOUT SPLIT SYSTEM */
+.editor-layout {
+    display: flex;
+    height: calc(100vh - 35px);
+    width: 100%;
+    position: relative;
+}
+
+/* INTERIOR NAVIGATION SIDEBAR PANEL */
+.sidebar {
+    width: 210px;
+    background: #181818;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    border-right: 1px solid #222;
+    flex-shrink: 0;
+}
+
+.side-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 25px;
+    background: none;
+    border: none;
+    color: #bbb;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s ease;
+}
+
+.side-btn i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.side-btn:hover {
+    background: #222;
+    color: white;
+}
+
+.side-btn.active {
+    background: #252525;
+    color: #14b8a6;
+    font-weight: 500;
+}
+
+/* WORKSPACE HUB SUB-VIEW MANAGER VIEWPORT */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    background: #202020;
+    position: relative;
+    height: 100%;
+}
+
+.content-section {
+    width: 100%;
+    min-height: 100%;
+    padding: 40px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* WORKSPACE INTERIOR HOME SUB-VIEW */
+.editor-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.big-logo {
+    width: 120px;
+    height: 120px;
+    background: #21b5af;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    font-weight: bold;
+    color: black;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.editor-logo h1 {
+    font-size: 95px;
+    font-weight: 700;
+    text-shadow: 5px 5px 15px rgba(0,0,0,0.6);
+}
+
+.editor-buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.editor-btn {
+    background: transparent;
+    border: 1px solid #777;
+    color: white;
+    padding: 15px 26px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.editor-btn:hover {
+    background: #333;
+    border-color: white;
+}
+
+.drop-area {
+    width: 70%;
+    max-width: 750px;
+    height: 150px;
+    border: 2px dashed #555;
+    margin: 45px auto;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    font-size: 30px;
+    transition: border-color 0.3s;
+}
+
+.drop-area:hover {
+    border-color: #14b8a6;
+    color: #aaa;
+}
+
+.file-types {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.file {
+    text-align: center;
+    font-size: 24px;
+    color: #888;
+    font-weight: 600;
+}
+
+.file p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* CLOUD CLUSTERS DRIVES INTERIOR WORKSPACE LAYOUT PANELS */
+.service-page {
+    width: 100%;
+    min-height: 400px;
+    background: #f2f2f2;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #222;
+    padding: 40px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.service-page h2 {
+    font-size: 40px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.service-page p {
+    font-size: 20px;
+    color: #555;
+    text-align: center;
+}
+
+/* DRIVES IMAGE REPOSITORY VIEWPORT SUBVIEW CONTAINER */
+.image-display-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e5e5e5;
+    color: #111;
+}
+
+/* PEAGAMES MODAL PRESETS */
+.games-title {
+    text-align: center;
+    font-size: 45px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background: #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.game-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.game-card h2 {
+    margin-top: 15px;
+    font-size: 24px;
+}
+
+/* REDIRECT SUB-SYSTEM NODES (VECTORPEA / JAMPEA) */
+.vector-logo { background: #7dc400; color: white;}
+.jampea-logo { background: #ff6b9c; color: white;}
+
+/* EXTERNAL ROUTE FALLBACK INFORMATION FRAMEWORK */
+.fallback-static-route {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.route-header {
+    background: linear-gradient(#42a5e8, #2d9fe5);
+    padding: 50px 40px;
+    text-align: center;
+    color: white;
+}
+.route-header h1 {
+    font-size: 65px;
+    text-shadow: 0 10px 15px rgba(0,0,0,0.25);
+}
+.route-body {
+    padding: 40px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* ==================== DISPATCH DROPDOWN MENUBARS ==================== */
+.dropdown {
+    position: absolute;
+    top: 35px;
+    background: #efefef;
+    color: black;
+    width: 250px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    border-radius: 0 0 4px 4px;
+    overflow: hidden;
+}
+
+.dropdown button, .dropdown .menu-row-item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: #222;
+    display: block;
+}
+
+.dropdown button:hover, .dropdown .menu-row-item:hover {
+    background: #dbdbdb;
+}
+
+.dropdown .gray-text {
+    color: #999;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: default;
+}
+
+/* EXACT CONTEXT LAYER HORIZONTAL COORDINATES ALIGNMENTS */
+#fileMenu { left: 12px; }
+#editMenu { left: 60px; }
+#imageMenu { left: 110px; }
+#layerMenu { left: 175px; }
+#selectMenu { left: 235px; }
+#filterMenu { left: 295px; }
+#viewMenu { left: 355px; }
+#windowMenu { left: 410px; }
+#moreMenu { left: 480px; }
+
+/* ==================== STRUCTURAL MODAL SYSTEM POPUPS ==================== */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 50000;
+}
+
+.popup-box {
+    width: 90%;
+    max-width: 800px;
+    background: #2d2d2d;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.popup-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.red-btn, .gray-btn {
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.red-btn { background: #e60000; }
+.gray-btn { background: #555; }
+.red-btn:hover, .gray-btn:hover { opacity: 0.9; }
+
+.account-types {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.plan {
+    background: white;
+    color: black;
+    width: 50%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.plan-top {
+    background: #3376a8;
+    color: white;
+    padding: 15px;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.plan-content {
+    padding: 25px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.green-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.green-btn:hover {
+    background: #059669;
+}
+
+/* ==================== GLOBAL CORE ADAPTIVE RESPONSIVENESS ==================== */
+@media(max-width: 1024px) {
+    .info-section, .phone-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .phone-section img {
+        width: 60%;
+        order: 2;
+    }
+    .hero-content h1 {
+        font-size: 55px;
+    }
+    .editor-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-top: 0;
+        border-right: none;
+        border-bottom: 1px solid #222;
+    }
+    .side-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 15px 20px;
+    }
+}
+
+@media(max-width: 768px) {
+    .hero-content h1 {
+        font-size: 42px;
+    }
+    .editor-logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .editor-logo h1 {
+        font-size: 55px;
+    }
+    .drop-area {
+        width: 90%;
+        font-size: 22px;
+    }
+    .account-types {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .plan {
+        width: 100%;
+    }
+    .top-right {
+        display: none; /* Hide supplementary tabs on tiny screens */
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="landingPage">
+    <div class="navbar">
+        <div class="logo">
+            <div class="logo-box">P</div>
+            <h1>Photopea</h1>
+        </div>
+        <div class="nav-links">
+            <button onclick="alert('Photopea Training System Triggered')">Learn</button>
+            <button onclick="alert('Asset Tutorials Triggered')">Tutorials</button>
+            <button onclick="alert('Vector & Design Templates Loaded')">Templates</button>
+            <button onclick="alert('Photopea Core API documentation pipeline active.')">API</button>
+        </div>
+    </div>
+
+    <div class="hero-content">
+        <h1>Free Online Photo Editor</h1>
+        <h2>Unlock your creativity with the best free photo editor.</h2>
+        <p>Transform your photos with professional-grade tools in a free online photo editor that works right in your browser. No downloads, no hassle.</p>
+        <button class="start-btn" onclick="openEditor(this)">Start using Photopea</button>
+    </div>
+
+    <div class="info-section">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Workspace Design">
+        <div class="features">
+            <div class="feature">
+                <h2>Fully Local Architecture</h2>
+                <p>There are no remote file uploads. Photopea runs securely directly inside your device processing matrix, using your specialized hardware CPU & GPU nodes.</p>
+            </div>
+            <div class="feature">
+                <h2>Completely Cost Effective</h2>
+                <p>Enjoy premium editing features without subscription barriers. Build assets smoothly, anywhere, anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="phone-section">
+        <div class="phone-text">
+            <div>
+                <h2>Professional Level Editor</h2>
+                <p>Edit layered composite projects with advanced operational paths like non-destructive masking, fine layer filters, and vector rasterization blend steps.</p>
+            </div>
+            <div>
+                <h2>Native PSD File Streams</h2>
+                <p>Open, adjust, and re-export layered Adobe Photoshop format files natively without format breakdown.</p>
+            </div>
+            <div>
+                <h2>Swiss Knife For Vector Graphics</h2>
+                <p>Fully process and convert file environments including PNG, JPG, SVG, Sketch, Figma layouts, and standard PDF documents.</p>
+            </div>
+            <button class="start-btn" onclick="openEditor(this)">Start using Photopea</button>
+        </div>
+        <img src="https://thf.bing.com/th/id/OIP.SFJzjDea1yaWCRywL7Xy6wHaHa?w=199&h=199&c=7&r=0&o=7&cb=thfc1falcon&pid=1.7&rm=3" alt="Mobile phone">
+    </div>
+</section>
+
+
+<section class="editor-page" id="editorPage">
+    
+    <div class="topbar">
+        <div class="menu-left">
+            <div class="menu-btn" onclick="toggleMenu('fileMenu')">File</div>
+            <div class="menu-btn" onclick="toggleMenu('editMenu')">Edit</div>
+            <div class="menu-btn" onclick="toggleMenu('imageMenu')">Image</div>
+            <div class="menu-btn" onclick="toggleMenu('layerMenu')">Layer</div>
+            <div class="menu-btn" onclick="toggleMenu('selectMenu')">Select</div>
+            <div class="menu-btn" onclick="toggleMenu('filterMenu')">Filter</div>
+            <div class="menu-btn" onclick="toggleMenu('viewMenu')">View</div>
+            <div class="menu-btn" onclick="toggleMenu('windowMenu')">Window</div>
+            <div class="menu-btn" onclick="toggleMenu('moreMenu')">More</div>
+            <button class="account-btn" onclick="openPopup()">Account</button>
+        </div>
+        <div class="menu-right">
+            <button class="top-btn" onclick="showSection('aboutFallback')">About</button>
+            <button class="top-btn" onclick="showSection('bugFallback')">Report a bug</button>
+            <button class="top-btn" onclick="showSection('learnFallback')">Learn</button>
+            <button class="top-btn" onclick="showSection('blogFallback')">Blog</button>
+            <button class="top-btn" onclick="showSection('apiFallback')">API</button>
+            <button onclick="exitToLanding()" style="background:#555; border:none; color:white; padding:3px 10px; cursor:pointer; border-radius:4px; font-size:12px; margin-left:10px;">Exit App</button>
+        </div>
+    </div>
+
+    <div class="dropdown" id="fileMenu">
+        <button onclick="alert('Creating modern project matrix shell...')">New Project...</button>
+        <button onclick="alert('Opening hardware systems dialog...')">Open...</button>
+        <div class="gray-text">Open & Place...</div>
+        <button onclick="alert('Loading cloud directories...')">Open More</button>
+        <div class="gray-text">Share Asset</div>
+        <div class="gray-text">Save Project</div>
+        <div class="gray-text">Save as PSD</div>
+        <div class="gray-text">Export as Layered File</div>
+    </div>
+    <div class="dropdown" id="editMenu">
+        <div class="gray-text">Undo / Redo Structural Step</div>
+        <button onclick="alert('Layer data cached')">Cut</button>
+        <button onclick="alert('Layer data duplicated to system clipboard')">Copy</button>
+        <button onclick="alert('Data rendered onto canvas target')">Paste</button>
+    </div>
+    <div class="dropdown" id="imageMenu">
+        <button>Color Precision Modes</button>
+        <button>Canvas Adjustments</button>
+        <button>Canvas Resizing Vector</button>
+        <button>Image Cropping Frame</button>
+    </div>
+    <div class="dropdown" id="layerMenu">
+        <button>Create New Workspace Layer</button>
+        <button>Duplicate Context Layer</button>
+        <button>Delete Active Layers</button>
+        <button>Render Type Font Layer</button>
+    </div>
+    <div class="dropdown" id="selectMenu">
+        <button>Select All Elements</button>
+        <button>Deselect Context Mask</button>
+        <button>Invert Selection Space</button>
+    </div>
+    <div class="dropdown" id="filterMenu">
+        <div class="gray-text">Filter Blueprint Gallery...</div>
+        <button>Gaussian Blur Nodes</button>
+        <button>Add Contrast Noise</button>
+    </div>
+    <div class="dropdown" id="viewMenu">
+        <div class="gray-text">Zoom In Canvas</div>
+        <div class="gray-text">Zoom Out Canvas</div>
+        <button>Toggle Canvas Rulers</button>
+    </div>
+    <div class="dropdown" id="windowMenu">
+        <button>Toggle Layers Panel</button>
+        <button>Toggle Action Workspace Logs</button>
+    </div>
+    <div class="dropdown" id="moreMenu">
+        <button>Switch Language Map</button>
+        <button>Toggle Theme Stylesheets</button>
+        <button>About Local Photopea Instance</button>
+    </div>
+
+    <div class="editor-layout">
+        
+        <div class="sidebar">
+            <button class="side-btn active" onclick="showSection('home')"><i class="fa fa-home"></i> Home</button>
+            <button class="side-btn" onclick="showSection('device')"><i class="fa fa-desktop"></i> This Device</button>
+            <button class="side-btn" onclick="showSection('peadrive')"><i class="fa fa-hdd"></i> PeaDrive</button>
+            <button class="side-btn" onclick="showSection('dropbox')"><i class="fab fa-dropbox"></i> Dropbox</button>
+            <button class="side-btn" onclick="showSection('onedrive')"><i class="fa fa-cloud"></i> OneDrive</button>
+            <button class="side-btn" onclick="showSection('google')"><i class="fab fa-google-drive"></i> Google Drive</button>
+            <button class="side-btn" onclick="showSection('games')"><i class="fa fa-gamepad"></i> PeaGames</button>
+            <button class="side-btn" onclick="showSection('vectorpea')"><i class="fa fa-seedling"></i> Vectorpea</button>
+            <button class="side-btn" onclick="showSection('jampea')"><i class="fa fa-music"></i> Jampea</button>
+        </div>
+
+        <div class="main-content">
+            
+            <div id="home" class="content-section">
+                <div class="editor-logo">
+                    <div class="big-logo">P</div>
+                    <h1>Photopea</h1>
+                </div>
+                
+                <div class="editor-buttons">
+                    <button class="editor-btn" onclick="alert('Initializing custom dimension workspace canvas...')">🗂 New Project</button>
+                    <button class="editor-btn" onclick="alert('Accessing local storage directories...')">🖥 Open From Computer</button>
+                    <button class="editor-btn" onclick="alert('Streaming responsive cloud composition mockups...')">🖼 Templates</button>
+                </div>
+                <div class="editor-buttons">
+                    <button class="editor-btn" onclick="alert('Caching Progressive Web App application files locally...')">⬇ Install Photopea</button>
+                    <button class="editor-btn" onclick="alert('Connecting safely to neural generation network models...')">✨ Generate with AI</button>
+                </div>
+
+                <div class="drop-area">Drop any files here to open</div>
+
+                <div class="file-types">
+                    <div class="file">🟦<p>.PSD</p></div>
+                    <div class="file">🟧<p>.AI</p></div>
+                    <div class="file">🟪<p>.XD</p></div>
+                    <div class="file">🟣<p>.FIG</p></div>
+                    <div class="file">💎<p>.Sketch</p></div>
+                    <div class="file">📄<p>.PDF</p></div>
+                    <div class="file">📷<p>RAW</p></div>
+                    <div class="file">📁<p>ANY</p></div>
+                </div>
+            </div>
+
+            <div id="device" class="content-section hidden">
+                <div class="service-page">
+                    <div class="service-icon">🖥</div>
+                    <h2>Load This Device</h2>
+                    <p>Give Photopea secure isolated direct sandboxed read-write access to This Device storage.</p>
+                </div>
+            </div>
+
+            <div id="peadrive" class="content-section hidden">
+                <div class="service-page">
+                    <div class="service-icon">📁</div>
+                    <h2>Load PeaDrive</h2>
+                    <p>Access your personal integrated persistent cloud storage container file repository.</p>
+                </div>
+            </div>
+
+            <div id="dropbox" class="content-section hidden">
+                <div class="service-page">
+                    <div class="service-icon"><i class="fab fa-dropbox"></i></div>
+                    <h2>Load Dropbox Cluster</h2>
+                    <p>Authorizing secure API path connection sync token directly into Dropbox databases.</p>
+                </div>
+            </div>
+
+            <div id="onedrive" class="content-section hidden">
+                <div class="service-page">
+                    <div class="service-icon">☁</div>
+                    <h2>Load OneDrive Live Node</h2>
+                    <p>Synchronizing external Microsoft file asset instances smoothly with active editor buffer layers.</p>
+                </div>
+            </div>
+
+            <div id="google" class="content-section hidden">
+                <div class="service-page">
+                    <div class="service-icon"><i class="fab fa-google-drive" style="color:#e6b800;"></i></div>
+                    <h2>Load Google Drive Storage</h2>
+                    <p>Safe sandbox verification validation protocol active for Google Workspace asset retrieval.</p>
+                </div>
+            </div>
+
+            <div id="games" class="content-section hidden">
+                <h1 class="games-title">Games from creators of Photopea</h1>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <img src="https://www.photopea.com/promo/peasmaker.jpg" alt="Peasmaker Game Screen">
+                        <h2>Peasmaker</h2>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://www.photopea.com/promo/moonsters.jpg" alt="Moonsters Game Screen">
+                        <h2>Moonsters</h2>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://www.photopea.com/promo/powerstones.jpg" alt="Power Stones Game Screen">
+                        <h2>Power Stones</h2>
+                    </div>
+                    <div class="game-card">
+                        <img src="https://www.photopea.com/promo/dinohunt.jpg" alt="Dino Hunt Game Screen">
+                        <h2>Dino Hunt 2</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vectorpea" class="content-section hidden">
+                <div class="editor-logo">
+                    <div class="big-logo vector-logo"><i class="fa fa-seedling"></i></div>
+                    <h1>Vectorpea</h1>
+                </div>
+                <div class="editor-buttons">
+                    <button class="editor-btn">🗂 New Vector Asset</button>
+                    <button class="editor-btn">🖥 Open SVG / AI File</button>
+                    <button class="editor-btn">🖼 Vector Presets</button>
+                </div>
+                <div class="drop-area">Drop vector files here</div>
+            </div>
+
+            <div id="jampea" class="content-section hidden">
+                <div class="editor-logo">
+                    <div class="big-logo jampea-logo"><i class="fa fa-music"></i></div>
+                    <h1>Jampea</h1>
+                </div>
+                <div class="editor-buttons">
+                    <button class="editor-btn">🗂 New Audio Project</button>
+                    <button class="editor-btn">🖥 Open Media Track</button>
+                </div>
+                <div class="editor-buttons">
+                    <button class="editor-btn">Coffin Dance</button>
+                    <button class="editor-btn">Blinding Lights</button>
+                    <button class="editor-btn">Baby Shark</button>
+                    <button class="editor-btn">Godfather Theme</button>
+                </div>
+                <div class="drop-area">Drop music tracks here</div>
+            </div>
+
+            <div id="aboutFallback" class="content-section fallback-static-route hidden">
+                <div class="route-header"><h1>About Photopea Ecosystem</h1></div>
+                <div class="route-body"><p>Photopea is an advanced multi-format professional graphics engine working completely client-side. Built to process layers safely locally inside contemporary web platforms.</p></div>
+            </div>
+            <div id="bugFallback" class="content-section fallback-static-route hidden">
+                <div class="route-header"><h1>GitHub Bug Tracking Node</h1></div>
+                <div class="route-body"><p>Redirecting tracking diagnostic system frameworks downstream to community engineers repository boards...</p></div>
+            </div>
+            <div id="learnFallback" class="content-section fallback-static-route hidden">
+                <div class="route-header"><h1>Training Document Archives</h1></div>
+                <div class="route-body"><p>Explore technical procedures on working with vector conversion shapes, channels, blending filters, and action layer scripts.</p></div>
+            </div>
+            <div id="blogFallback" class="content-section fallback-static-route hidden">
+                <div class="route-header"><h1>Development Release Logs</h1></div>
+                <div class="route-body"><p>Review our latest engine speed performance optimizations, updated format decoders, and canvas parsing enhancements.</p></div>
+            </div>
+            <div id="apiFallback" class="content-section fallback-static-route hidden">
+                <div class="route-header"><h1>API Configuration Nodes</h1></div>
+                <div class="route-body"><p>Connect Photopea smoothly as an embedded visual design component inside your custom applications via simple external scripting APIs.</p></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<div class="popup-overlay" id="accountPopup">
+    <div class="popup-box">
+        <div class="popup-header">
+            <button class="red-btn" onclick="alert('Forwarding securely to profile authentication server portal...')">Log In / Register</button>
+            <button class="gray-btn" onclick="alert('Loading Document: Terms of Service Protocol.')">Terms of Service</button>
+            <button class="gray-btn" onclick="alert('Loading Document: Commercial Enterprise Agreements.')">Business Terms</button>
+        </div>
+
+        <h2 style="margin-bottom: 20px; font-weight: 700; font-size: 24px;">Account Tier Matrix</h2>
+
+        <div class="account-types">
+            <div class="plan">
+                <div class="plan-top">FREE</div>
+                <div class="plan-content">
+                    <strong>€0 / Month</strong><br><br>
+                    ✔ Access All Studio Features<br>
+                    ✔ 0.5 GB Connected PeaDrive
+                </div>
+            </div>
+            <div class="plan">
+                <div class="plan-top" style="background:#14b8a6;">PREMIUM</div>
+                <div class="plan-content">
+                    <strong>From €5 / Month</strong><br><br>
+                    ✔ Access All Studio Features<br>
+                    ✔ 5.0 GB Enhanced PeaDrive<br>
+                    ✔ Clean Screen Workspace (No Ads)<br>
+                    ✔ 3000 Monthly AI Generation Credits
+                    <button class="green-btn" onclick="alert('Upgrading account tier status via secure payment processing nodes...')">Go Premium</button>
+                </div>
+            </div>
+        </div>
+
+        <br>
+        <button class="gray-btn" style="float: right; margin-top: 10px;" onclick="closePopup()">Close Panel</button>
+        <div style="clear: both;"></div>
+    </div>
+</div>
+
+
+<script>
+/**
+ * Switch visibility context between the main landing presentation page
+ * and the application workspace viewport. Includes visual click confirmation.
+ */
+function openEditor(buttonElement) {
+    if (buttonElement) {
+        buttonElement.classList.add('active-launch');
+    }
+    
+    setTimeout(() => {
+        document.getElementById("landingPage").style.display = "none";
+        document.getElementById("editorPage").style.display = "block";
+        // Always reset view to internal home dashboard layer upon entry
+        showSection('home');
+    }, 350);
+}
+
+/**
+ * Return user context from inside workspace environment back safely to landing content sections.
+ */
+function exitToLanding() {
+    document.getElementById("editorPage").style.display = "none";
+    document.getElementById("landingPage").style.display = "block";
+    
+    // Clear launch animation highlight states across all landing buttons cleanly
+    document.querySelectorAll('.start-btn').forEach(btn => {
+        btn.classList.remove('active-launch');
+    });
+    window.scrollTo(0, 0);
+}
+
+/**
+ * Core Application Section Screen Layout View Manager.
+ * Handles sub-view panel visibility switching inside the active web canvas environment.
+ */
+function showSection(sectionId) {
+    // Hide all main section components inside workspace view container
+    const sections = document.querySelectorAll(".content-section");
+    sections.forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    // Close any drop down menu structures that remain open during click event loop
+    document.querySelectorAll(".dropdown").forEach(menu => {
+        menu.style.display = "none";
+    });
+
+    // Make the targeted view visible
+    const targetSection = document.getElementById(sectionId);
+    if (targetSection) {
+        targetSection.classList.remove("hidden");
+    }
+
+    // Dynamic Navigation Sidebar Selection Highlighter Synchronization
+    // Map view item tags to their respective sidebar button list items ordered list positioning indexes
+    const sidebarIndexMapping = {
+        'home': 0, 'device': 1, 'peadrive': 2, 'dropbox': 3,
+        'onedrive': 4, 'google': 5, 'games': 6, 'vectorpea': 7, 'jampea': 8
+    };
+
+    const targetSidebarButtonIndex = sidebarIndexMapping[sectionId];
+    const sideButtons = document.querySelectorAll(".sidebar .side-btn");
+    
+    sideButtons.forEach(btn => btn.classList.remove("active"));
+    
+    if (targetSidebarButtonIndex !== undefined && sideButtons[targetSidebarButtonIndex]) {
+        sideButtons[targetSidebarButtonIndex].classList.add("active");
+    }
+}
+
+/**
+ * Open Premium Subscription and User Registration popup modal overlay layers.
+ */
+function openPopup() {
+    // Dismiss active operational drop menus cleanly
+    document.querySelectorAll(".dropdown").forEach(menu => {
+        menu.style.display = "none";
+    });
+    document.getElementById("accountPopup").style.display = "flex";
+}
+
+/**
+ * Close all structural active popup viewports safely.
+ */
+function closePopup() {
+    document.getElementById("accountPopup").style.display = "none";
+}
+
+/**
+ * Manage toggling individual application upper drop-down menus while
+ * resetting remaining menus dynamically.
+ */
+function toggleMenu(menuId) {
+    document.querySelectorAll(".dropdown").forEach(menu => {
+        if (menu.id !== menuId) {
+            menu.style.display = "none";
+        }
+    });
+
+    const targetMenu = document.getElementById(menuId);
+    if (targetMenu) {
+        targetMenu.style.display = (targetMenu.style.display === "block") ? "none" : "block";
+    }
+}
+
+/**
+ * Global application layer event dispatcher window scope monitors.
+ * Automatically clears layout drop panels if clicking outside target click bounds.
+ */
+window.onclick = function(event) {
+    if (!event.target.matches('.menu-btn')) {
+        document.querySelectorAll(".dropdown").forEach(menu => {
+            menu.style.display = "none";
+        });
+    }
+}
+</script>
+
+</body>
+</html>
